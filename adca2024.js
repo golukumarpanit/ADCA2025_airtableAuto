@@ -89,67 +89,57 @@ async function fetchFullData() {
 }
 
 // 🔹 Text fields show करने वाला function
-// 🔹 Text fields show करने वाला function (Updated with Course Duration Logic)
 function displayFields(fields) {
-  const course = fields['SELECT_COURSE'] || "N/A";
-  
   document.getElementById("RollNubid").innerText = fields['ROLL_NUB'] || "N/A";
   document.getElementById("studentName").innerText = fields['NAME'] || "N/A";
   document.getElementById("fatherName").innerText = fields['FATHERS_NAME'] || "N/A";
   document.getElementById("DOBfatch").innerText = fields['DOB'] || "N/A";
-  document.getElementById("courseName").innerText = course;
-  document.getElementById("qrc").innerText = fields['Ms_Nub'] || "N/A";
-  //yaha speed call krna hai 
-  const engEl = document.getElementById("englishspeed");
-if (engEl) {
-  engEl.innerText = fields['English_Typ'] ? fields['English_Typ'] + " WPM" : "N/A";
+  // document.getElementById("courseName").innerText = fields['SELECT_COURSE'] || "N/A";
+
+  let courseName = fields['SELECT_COURSE'] || "N/A";
+
+document.getElementById("courseName").innerText = courseName;
+
+let selectedDuration = "";
+
+if (courseName === "Advance Diploma in Computer Application") {
+    selectedDuration = "TWELVE";
+} else if (courseName === "Diploma in Computer Application") {
+    selectedDuration = "SIX";
 }
 
-const hindiEl = document.getElementById("hindispeed");
-if (hindiEl) {
-  hindiEl.innerText = fields['Hindi_Typ'] ? fields['Hindi_Typ'] + " WPM" : "N/A";
-}
+document.getElementById("selectedDuration").innerText = selectedDuration;
 
-  // ⚡ कोर्स के नाम के आधार पर Duration (TWELVE या SIX) तय करने का लॉजिक
-  const durationElement = document.getElementById("selectedDuration");
+    
+
+    
+
   
-  if (course === "Advance Diploma in Computer Application") {
-    durationElement.innerText = "TWELVE";
-  } else if (course === "Diploma in Computer Application") {
-    durationElement.innerText = "SIX";
-  } 
-  else if (course === "English And Hindi Typing") {
-    durationElement.innerText = "SIX";
-  }else if (course === "N/A" || course === "") {
-    durationElement.innerText = ""; // Blank if no course
-  } else {
-    durationElement.innerText = "INVALID"; // Invalid for any other course
-  }
+
+
+  document.getElementById("qrc").innerText = fields['Ms_Nub'] || "N/A";
   
   document.title = fields['ROLL_NUB'] || "Certificate Search";
+  
+
 }
+
 
 
 // 🔹 QR और फोटो दिखाने वाला function
 function displayPhotoAndQR(fields) {
-  const fullCourse = fields['SELECT_COURSE'] || "N/A";
-  let qrCourse = fullCourse; // Default fallback
-
-  // ⚡ कोर्स का नाम छोटा (Short Form) करने का लॉजिक
-  if (fullCourse === "Advance Diploma in Computer Application") {
-    qrCourse = "ADCA";
-  } else if (fullCourse === "Diploma in Computer Application") {
-    qrCourse = "DCA";
-  }
-
   const qrData = `
-    Certificate No: ${fields['Ms_Nub'] || "N/A"}
-    Roll No: ${fields['ROLL_NUB'] || "N/A"}
-    Name: ${fields['NAME'] || "N/A"}
-    Father's Name: ${fields['FATHERS_NAME'] || "N/A"}
-    DOB: ${fields['DOB'] || "N/A"}
-    Course: ${qrCourse}
-  `;
+  Certificate No: ${fields['Ms_Nub'] || "N/A"}
+  Roll No: ${fields['ROLL_NUB'] || "N/A"}
+  Name: ${fields['NAME'] || "N/A"}
+  Father's Name: ${fields['FATHERS_NAME'] || "N/A"}
+  DOB: ${fields['DOB'] || "N/A"}
+  Course: ${
+    fields['SELECT_COURSE'] === "Advance Diploma in Computer Application" ? "ADCA" :
+    fields['SELECT_COURSE'] === "Diploma in Computer Application" ? "DCA" :
+    fields['SELECT_COURSE'] || "N/A"
+  }
+`;
   qr.clear();
   qr.makeCode(qrData);
 
